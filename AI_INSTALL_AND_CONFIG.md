@@ -1,4 +1,4 @@
-# AI-First Installation & Proxmox VE Storage Configuration Protocol — `podmesh-pve-plugin` (v2.3.0)
+# AI-First Installation & Proxmox VE Storage Configuration Protocol — `podmesh-pve-plugin` (v2.5.3)
 
 > **Core Directive for Autonomous AI Agents**:
 > `podmesh-pve-plugin` integrates `podmesh-meshfs` directly into the Proxmox VE Storage Subsystem (`pvesm`, `qm`, `pct`, `vzdump`).
@@ -8,7 +8,7 @@
 
 ## 1. Operational Invariants for AI Agents (`LAW.md`)
 
-1. **Sanctuary Rule**: When qualifying or operating inside a nested Proxmox VE test cluster (e.g., `pve-cluster-a` / `pve-cluster-b`), NEVER install or alter storage configurations on the physical outer hypervisor host OS unless explicitly instructed.
+1. **Sanctuary Rule**: When qualifying or operating inside a nested Proxmox VE test cluster (e.g., `pve-node-a` / `pve-node-b`), NEVER install or alter storage configurations on the physical outer hypervisor host OS unless explicitly instructed.
 2. **Prerequisite Daemon**: Every Proxmox VE node participating in the shared storage pool MUST have `podmesh-meshfs` (`meshfs.service` on `:7443` and/or `meshfs-p2p` on `/mnt/pve/<storage_id>`) active and healthy before enabling the storage in Proxmox VE.
 3. **Rule 38 Bounded Retry ($k \le 2$)**: If `pvesm status` shows the storage as `inactive`, attempt at most $k \le 2$ corrective actions (verify `meshfs ping`, restart `pvestatd pvedaemon`) before halting fail-closed.
 
@@ -37,7 +37,7 @@ Build the `.deb` package and install it across all Proxmox VE cluster nodes:
 
 ```bash
 ./packaging/build-deb-pve-plugin.sh
-dpkg -i dist/podmesh-pve-plugin_2.3.0_all.deb
+dpkg -i dist/podmesh-pve-plugin_2.5.3_all.deb
 ```
 
 ### 2.3 Option C — Explicit Manual Deployment (For Granular AI Control)
@@ -117,5 +117,5 @@ qm delsnapshot 9501 snap-ai-test
 qm start 9501
 
 # Live-migrate VM to node B using shared MeshFS storage
-qm migrate 9501 pve-cluster-b --online
+qm migrate 9501 pve-node-b --online
 ```

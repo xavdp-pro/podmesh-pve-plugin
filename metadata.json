@@ -1,7 +1,7 @@
 {
   "name": "podmesh-pve-plugin",
-  "version": "2.4.0",
-  "description": "Proxmox VE Storage Plugin for PodMesh MeshFS (v2.4.0 Universal Multi-Storage Architecture)",
+  "version": "2.5.3",
+  "description": "Proxmox VE Storage Plugin for PodMesh MeshFS (v2.5.3 Universal Multi-Storage Architecture with block-image Sentinel Exemption)",
   "author": "Xavier DP <xavier@xavdp.pro>",
   "homepage": "https://meshfs.xavdp.pro",
   "license": "AGPL-3.0-or-later"
