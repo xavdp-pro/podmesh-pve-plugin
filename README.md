@@ -1,9 +1,9 @@
-# podmesh-pve-plugin (v2.5.3)
+# podmesh-pve-plugin (v2.5.6)
 
 [**🤖 AI-First Install & Config**](AI_INSTALL_AND_CONFIG.md) · [Intent](INTENT.md) · [Law](LAW.md) · [Lineage](LINEAGE.md) · [Agents](AGENTS.md)
 
 > **Official Proxmox VE Storage Plugin (`PVE::Storage::Custom::MeshFSPlugin`) for [`podmesh-meshfs`](https://github.com/xavdp-pro/podmesh-meshfs).**  
-> *Sovereign, ultra-lightweight shared storage driver for Proxmox VE. Transitioning from the experimental v2.5.3 demonstrator into v2.5.3 universal multi-storage architecture (Proxmox VE + TrueNAS + Synology + Windows + Podman), with atomic chunk reception, FastCDC / BLAKE3, Merkle Copy-on-Write snapshots, and WireGuard Dual-Hub live VM/LXC migration without SPOF. 100% AI-First CLI installation and operation (see [`AI_INSTALL_AND_CONFIG.md`](AI_INSTALL_AND_CONFIG.md)).*
+> *Sovereign, ultra-lightweight shared storage driver for Proxmox VE. Transitioning from the experimental v2.5.6 demonstrator into v2.5.6 universal multi-storage architecture (Proxmox VE + TrueNAS + Synology + Windows + Podman), with atomic chunk reception, FastCDC / BLAKE3, Merkle Copy-on-Write snapshots, and WireGuard Dual-Hub live VM/LXC migration without SPOF. 100% AI-First CLI installation and operation (see [`AI_INSTALL_AND_CONFIG.md`](AI_INSTALL_AND_CONFIG.md)).*
 
 ---
 
@@ -14,9 +14,25 @@ In Proxmox VE virtualization clusters, shared distributed storage typically reli
 `podmesh-pve-plugin` connects Proxmox VE natively to **[`podmesh-meshfs`](https://github.com/xavdp-pro/podmesh-meshfs)**, providing:
 1. **Zero Bloat**: Interfaces with the `< 8 MB RAM` pure Rust `meshfs` daemon over local POSIX/FUSE mounts and HTTP REST (`:7443`).
 2. **1-to-N Node Elasticity**: Works seamlessly on a single standalone Proxmox VE node and scales across multi-node clusters.
-3. **4 MB SHA-256 Deduplication**: Every VM disk, LXC rootfs, template, and backup is deduplicated at the 4 MB CAS chunk layer.
+3. **4 MiB BLAKE3 Deduplication**: Every VM disk, LXC rootfs, template, and backup is deduplicated at the 4 MiB CAS chunk layer.
 4. **Instant Merkle CoW Snapshots**: Cryptographic Merkle tree snapshots triggered directly from the Proxmox VE Web UI or `qm snapshot` / `pct snapshot`.
 5. **Online Live Migration (`shared 1`)**: Migrate running KVM virtual machines and LXC containers across Proxmox nodes without service interruption.
+
+---
+
+## Signed Debian 13 / Proxmox VE 9 APT Installation (`deb.xavdp.pro`)
+
+Install `podmesh-pve-plugin` from our OpenPGP-signed APT repository (`870B 1386 5A81 810E 1910 9668 A7DE 52F6 2814 551B`):
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://deb.xavdp.pro/keys/xavdp-archive-keyring.gpg \
+  | sudo tee /etc/apt/keyrings/xavdp.gpg > /dev/null
+sudo chmod 0644 /etc/apt/keyrings/xavdp.gpg
+printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/xavdp.gpg] https://deb.xavdp.pro/podmesh trixie-stable main' \
+  | sudo tee /etc/apt/sources.list.d/podmesh.list
+sudo apt update && sudo apt install -y podmesh-meshfs podmesh-pve-plugin
+```
 
 ---
 
@@ -47,7 +63,7 @@ In Proxmox VE virtualization clusters, shared distributed storage typically reli
 +----------+-----------------------------------------------+--------+
                                    |
            +-----------------------+-----------------------+
-           |         podmesh-meshfs Daemon (v2.5.3)        |
+           |         podmesh-meshfs Daemon (v2.5.6)        |
            |          (meshfs.service on port 7443)        |
            +-----------------------------------------------+
 ```
@@ -58,7 +74,7 @@ In Proxmox VE virtualization clusters, shared distributed storage typically reli
 | :--- | :--- |
 | `PVE/Storage/Custom/MeshFSPlugin.pm` | Proxmox VE Perl storage driver (`type => 'meshfs'`, `APIVER => 16` + dynamic `PVE::Storage::APIVER()`) |
 | `bin/install-pve-plugin.sh` | Automated 1-click installer and `/etc/pve/storage.cfg` configurator |
-| `packaging/build-deb-pve-plugin.sh` | Debian package builder (`podmesh-pve-plugin_2.5.3_all.deb`) |
+| `packaging/build-deb-pve-plugin.sh` | Debian package builder (`podmesh-pve-plugin_2.5.6_all.deb`) |
 
 ---
 
@@ -95,7 +111,7 @@ sudo ./bin/install-pve-plugin.sh --storage-id meshfs --server 127.0.0.1 --port 7
 
 ```bash
 ./packaging/build-deb-pve-plugin.sh
-sudo dpkg -i dist/podmesh-pve-plugin_2.5.3_all.deb
+sudo dpkg -i dist/podmesh-pve-plugin_2.5.6_all.deb
 ```
 
 ### Option C: `/etc/pve/storage.cfg` Declaration
@@ -143,4 +159,16 @@ qm migrate 100 pve2 --online
 
 ## License
 
-Licensed under the Apache License, Version 2.0. See [`LICENSE`](LICENSE) for details.
+Licensed under the GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`). See [`LICENSE`](LICENSE) for details.
+
+## Work with Xavier de Poorter
+
+I design and build infrastructure, custom applications and SaaS products. If you’re starting a project or need help with an existing system, email me directly at [xavier@xavdp.pro](mailto:xavier@xavdp.pro). A few lines about what you want to build or improve are enough. [Explore my work](https://xavdp.pro/).
+
+---
+
+## Support
+
+If you find this project useful and would like to support its development, you can buy me a coffee:
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/xavdp)

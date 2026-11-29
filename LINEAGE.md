@@ -12,8 +12,8 @@
 
 1. **v1.0–v2.0**: Developed inside `podmesh/packaging/proxmox` as `PVE::Storage::Custom::MeshFSPlugin`, adding dynamic `APIVER` detection, `PVE::JSONSchema` compatibility, and Merkle CoW snapshot hooks.
 2. **v2.3.0 (2026-10-27)**: Extracted into standalone public repository `xavdp-pro/podmesh-pve-plugin` with dedicated Debian packaging (`podmesh-pve-plugin_2.3.0_all.deb`) and 1-click installer (`bin/install-pve-plugin.sh`).
-3. **v2.4.0 (2026-10-28)**: Universal Multi-Storage Architecture Evolution:
-   - **Sortie du démonstrateur expérimental v2.4.1** : intégration de production pour hyperviseurs Proxmox VE 8.x et 9.x.
-   - **Entrée dans l'ère multi-plateformes universelle** : interopérabilité directe entre clusters Proxmox VE et stockages distribués unifiés (TrueNAS, Synology, Windows, Podman).
-   - **Support FastCDC / BLAKE3 & Réception atomique des chunks** : alignement complet avec le moteur CAS MeshFS v2.4.1 pour une absence totale de corruption ou de déchirement d'écriture sur disques VM / conteneurs LXC.
-   - **Topologie WireGuard Dual-Hub sans SPOF** : réplication transparente inter-nœuds Proxmox VE et migration à chaud sur liens redondés.
+3. **v2.4.1 – v2.5.3 (2026-10-28 — 2026-11-08)**: Universal Multi-Storage Architecture Evolution:
+   - **Production Graduation**: Hardened Proxmox VE 8.x and 9.x hypervisor storage integration with bounded `pvestatd` probes and `block-image` Sentinel profiles.
+   - **Multi-Platform Interoperability**: Unified storage interoperability across Proxmox VE clusters, TrueNAS, Synology, Windows, macOS, and Podman.
+   - **4 MiB BLAKE3 & Atomic Chunk Staging**: Full alignment with the MeshFS pure-BLAKE3 CAS engine for tear-free VM disk and LXC rootfs storage.
+   - **Dual-Hub WireGuard Topology Without SPOF**: Cross-node Proxmox VE replication and live migration over redundant encrypted links.

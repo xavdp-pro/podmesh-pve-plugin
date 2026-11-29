@@ -16,7 +16,21 @@
 
 ## 2. Step-by-Step AI Installation on Proxmox VE Nodes
 
-### 2.1 Option A — Automated 1-Command CLI Installer (`bin/install-pve-plugin.sh`)
+### 2.0 Option A (Recommended) — Signed Debian 13 / Proxmox VE 9 APT Repository (`deb.xavdp.pro`)
+
+OpenPGP signing key fingerprint: `870B 1386 5A81 810E 1910 9668 A7DE 52F6 2814 551B`.
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://deb.xavdp.pro/keys/xavdp-archive-keyring.gpg \
+  | sudo tee /etc/apt/keyrings/xavdp.gpg > /dev/null
+sudo chmod 0644 /etc/apt/keyrings/xavdp.gpg
+printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/xavdp.gpg] https://deb.xavdp.pro/podmesh trixie-stable main' \
+  | sudo tee /etc/apt/sources.list.d/podmesh.list
+sudo apt update && sudo apt install -y podmesh-meshfs podmesh-pve-plugin
+```
+
+### 2.1 Option B — Automated 1-Command CLI Installer (`bin/install-pve-plugin.sh`)
 
 Run as `root` on each Proxmox VE node in the cluster:
 
